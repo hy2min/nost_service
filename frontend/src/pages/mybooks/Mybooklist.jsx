@@ -8,9 +8,11 @@ import './Mybooklist.scss';
 const Card = ({ id, image, header, likes, rating, onClick }) => {
   const title = useBookStore((state) => state.title);
   const formatTitle = (title) => title.split(' ').join('_');
+  const defaultImage = 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQT6uhVlGoDqJhKLfS9W_HQOoWJCf-_lsBZzw&s'; // 기본 이미지 URL을 설정합니다.
+  const imageUrl = title ? `https://mynostbucket.s3.ap-northeast-2.amazonaws.com/books/${formatTitle(title)}.png` : defaultImage;
 
   return (
-    <div className="card" style={{ backgroundImage: `url(${image})` }} onClick={() => onClick(id)}>
+    <div className="card" style={{ backgroundImage: `url(${imageUrl})` }} onClick={() => onClick(id)}>
       <div className="card-header"><h1>{header}</h1></div>
       <div className="card-content">
         <p> ❤️ {likes}</p>
@@ -37,8 +39,9 @@ const Mybooklist = () => {
       try {
         const response = await axiosInstance.get('https://nost-stella.com/api/books/userbooks/');
         setMyBooks(response.data);
+        console.log('data:', response.data);
       } catch (error) {
-
+        console.error('There was an error fetching the books!', error);
       }
     };
 
@@ -88,7 +91,6 @@ const Mybooklist = () => {
             key={card.id}
             id={card.id}
             image={card.image}
-            title={card.title}
             header={card.title}
             likes={card.is_liked.length || 0}
             rating={card.average_rating || 0}

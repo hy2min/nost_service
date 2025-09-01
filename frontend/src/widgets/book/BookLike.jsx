@@ -10,9 +10,11 @@ const BookLike = ({ bookId, initialLikeStatus, onLikeStatusChange }) => {
       try {
         const response = await axiosInstance.get(`https://nost-stella.com/api/books/${bookId}/like/`);
         const { like_bool } = response.data;
+        console.log("like", response.data);
         setIsLiked(like_bool);
         onLikeStatusChange(like_bool);
       } catch (error) {
+        console.error('Error fetching like status:', error);
       }
     };
 
@@ -23,9 +25,11 @@ const BookLike = ({ bookId, initialLikeStatus, onLikeStatusChange }) => {
     try {
       const response = await axiosInstance.post(`https://nost-stella.com/api/books/${bookId}/like/`);
       const { like_bool } = response.data;
+      console.log("like_bool", response.data);
       setIsLiked(like_bool);
       onLikeStatusChange(like_bool);
     } catch (error) {
+      console.error('Error toggling like:', error);
     }
   };
 

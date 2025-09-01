@@ -18,29 +18,32 @@ const BookList = () => {
 
     useEffect(() => {
         fetchNovels();
-        setShowToast(true);
+        setShowToast(true); // 컴포넌트가 마운트될 때 토스트 표시
         const timer = setTimeout(() => {
-            setShowToast(false);
+            setShowToast(false); // 2초 후에 토스트 숨기기
         }, 2000);
 
-        return () => clearTimeout(timer);
+        return () => clearTimeout(timer); // 컴포넌트 언마운트 시 타이머 정리
     }, []);
 
     useEffect(() => {
-        sortNovels(sortOption);
+        sortNovels(sortOption); // 정렬 기준 변경 시 소설 목록 정렬
     }, [sortOption]);
 
     const fetchNovels = async () => {
         try {
-            setIsLoading(true);
-            const response = await axios.get('https://nost-stella.com/api/books/');
+            setIsLoading(true); // 로딩 상태 설정
+            const response = await axios.get('https://nost-stella.com/api/books/'); // 백엔드 API 호출
+            console.log('Fetched novels:', response.data); // 응답 데이터 콘솔에 출력
             if (Array.isArray(response.data)) {
                 setBooks(response.data);
             } else {
+                console.error('Fetched data is not an array:', response.data);
                 setBooks([]);
             }
-            setIsLoading(false);
+            setIsLoading(false); // 로딩 완료 후 상태 변경
         } catch (error) {
+            console.error('Error fetching novels:', error);
             setBooks([]);
         } finally {
             setIsLoading(false);
@@ -94,7 +97,7 @@ const BookList = () => {
 
     return (
         <div className="book-list section" style={{ backgroundColor: currentTheme.mainpageBackgroundColor, color: currentTheme.textColor }}>
-            <div className="book-list-header">
+            <div className="header">
                 <select value={sortOption} onChange={handleSortChange} style={{ backgroundColor: currentTheme.buttonBackgroundColor, color: currentTheme.buttonTextColor }}>
                     <option value="newest">Newest</option>
                     <option value="popular">Most Popular</option>
